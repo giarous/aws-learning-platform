@@ -1,0 +1,475 @@
+[
+  {
+    "id": "start-here",
+    "title": "Start Here",
+    "topics": [
+      "Welcome to AWS re/Start!"
+    ],
+    "labs": []
+  },
+  {
+    "id": "sandbox-environment",
+    "title": "Sandbox Environment",
+    "topics": [
+      "Sandbox Environment"
+    ],
+    "labs": [
+      "Lab 1: [CF] Sandbox Environment"
+    ]
+  },
+  {
+    "id": "cloud-foundations",
+    "title": "Cloud Foundations",
+    "topics": [
+      "Introduction to Computing",
+      "Basic Computing Concepts",
+      "Development Team Roles",
+      "What is Cloud Computing?",
+      "Advantages of Cloud Computing",
+      "What is AWS?",
+      "AWS Pricing",
+      "AWS Infrastructure Overview",
+      "AWS Services and Categories",
+      "AWS Shared Responsibility Model",
+      "Amazon S3",
+      "Amazon EC2 (AWS Elastic Compute)"
+    ],
+    "labs": [
+      "Lab 11: [CF] Introduction to Amazon EC2"
+    ]
+  },
+  {
+    "id": "linux",
+    "title": "Linux",
+    "topics": [
+      "Introduction to Linux",
+      "Linux Command Line",
+      "Linux Users and Groups",
+      "Editing Files in Linux",
+      "Working with the Linux File System",
+      "Working with Files in Linux",
+      "Managing Linux File Permissions",
+      "Working with Linux Commands",
+      "Managing Linux Processes",
+      "Managing Linux Services",
+      "The Bash Shell",
+      "Bash Shell Scripting",
+      "Linux Software Management",
+      "Managing Linux Log Files",
+      "Challenge"
+    ],
+    "labs": [
+      "Lab 225: Introduction to Amazon Linux AMI",
+      "Lab 227: Linux Command Line",
+      "Lab 229: Users and Groups",
+      "Lab 231: Editing Files",
+      "Lab 233: Working with the File System",
+      "Lab 235: Working with Files",
+      "Lab 237: Managing File Permissions",
+      "Lab 247: Working with Commands",
+      "Lab 239: Managing Processes",
+      "Lab 241: Managing Services and Monitoring",
+      "Lab 249: The Bash Shell",
+      "Lab 251: Bash Shell Scripts",
+      "Lab 243: Software Management",
+      "Lab 245: Managing Log Files",
+      "Lab 253: [Challenge] Bash Shell Scripting"
+    ]
+  },
+  {
+    "id": "networking",
+    "title": "Networking",
+    "topics": [
+      "Introduction to Networking",
+      "Networking Concepts",
+      "Internet Protocol",
+      "Networking in the AWS Cloud",
+      "IP Subnetting",
+      "Additional Networking Protocols",
+      "Additional Networking Technologies"
+    ],
+    "labs": [
+      "Lab 261: Public and Private IP Addresses",
+      "Lab 262: Static and Dynamic IP Addresses",
+      "Lab 263: Create Subnets in a VPC",
+      "Lab 264: Networking Resources for a VPC",
+      "Lab 265: Internet Protocol Troubleshooting Commands",
+      "Lab 266: Troubleshooting a Network Issue",
+      "Lab 267: Build your VPC and Launch a Web Server"
+    ]
+  },
+  {
+    "id": "security",
+    "title": "Security",
+    "topics": [
+      "Introduction to Security",
+      "Security Life Cycle: Prevention",
+      "Prevention: Network Hardening",
+      "Prevention: System Hardening",
+      "Prevention: Data Security",
+      "Prevention: Public Key Infrastructure",
+      "Prevention: Identity Management",
+      "Prevention: AWS Identity and Access Management (IAM)",
+      "Detection",
+      "AWS CloudTrail",
+      "AWS Config",
+      "Response",
+      "Analysis",
+      "AWS Trusted Advisor",
+      "Security Best Practices",
+      "AWS Compliance Program",
+      "AWS Security Resources"
+    ],
+    "labs": [
+      "Lab 276: Network Hardening",
+      "Lab 277: Systems Hardening",
+      "Lab 278: Data Protection",
+      "Lab 279: Introduction to IAM",
+      "Lab 280: Firewall Malware",
+      "Lab 281: Monitor an EC2 Instance"
+    ]
+  },
+  {
+    "id": "python-programming",
+    "title": "Python Programming",
+    "topics": [
+      "Introduction to Python Programming (Parts 1–4)",
+      "Python Programming",
+      "Python Programming Basics",
+      "Python Flow Control",
+      "Python Programming Functions",
+      "Python Modules and Libraries",
+      "Python System Administration",
+      "Debugging and Testing",
+      "Python DevOps and Continuous Integration",
+      "Python Configuration Management",
+      "Challenge"
+    ],
+    "labs": [
+      "Labs 108–116: Hello World, Numeric data types, String data type, List/tuple/dictionary, Categorize values, Composite data types, Conditionals, Loops, Create a Git repository",
+      "Lab 118: Preparing to analyze insulin with Python",
+      "Lab 120: String sequence and numeric weight of insulin",
+      "Lab 122: Net charge of insulin with lists and loops",
+      "Lab 124: Caesar cipher with functions",
+      "Lab 126: File handlers and modules for insulin data",
+      "Lab 128: System administration with Python",
+      "Lab 129: Using the debugger",
+      "Lab 130: Debugging Hello World and Caesar Cipher",
+      "Lab 134: Evaluate a DevOps Tool",
+      "Lab 135: Explore the Value of Automation",
+      "Lab 136: Compare and Contrast Automation and Orchestration",
+      "Lab 141: [Challenge] Python Exercise"
+    ]
+  },
+  {
+    "id": "databases",
+    "title": "Databases",
+    "topics": [
+      "Introduction to Databases",
+      "Data Interaction and Database Transaction",
+      "Creating Tables and Learning Different Data Types",
+      "Inserting Data into a Database",
+      "Selecting Data",
+      "Performing a Conditional Search",
+      "Working with Functions",
+      "Organizing Data",
+      "Retrieving Data",
+      "Amazon RDS",
+      "Amazon DynamoDB",
+      "Challenge",
+      "Databases Advanced Topics"
+    ],
+    "labs": [
+      "Lab 268: Database Table Operations",
+      "Lab 269: Insert, Update, and Delete Data",
+      "Lab 270: Selecting Data from a Database",
+      "Lab 271",
+      "Lab 272",
+      "Lab 273",
+      "Lab 160: Build Your Database Server and Interact with Your DB Using an App",
+      "Lab 274: Introduction to Amazon Aurora",
+      "Lab 275: Introduction to Amazon DynamoDB",
+      "Lab 162: [Challenge] Build and Access an RDS Server"
+    ]
+  },
+  {
+    "id": "aws-architecture",
+    "title": "AWS Architecture",
+    "topics": [
+      "AWS Architecture Overview",
+      "AWS Cloud Adoption Framework",
+      "AWS Well-Architected Framework",
+      "Well-Architected Principles",
+      "Reliability and High Availability",
+      "Transitioning a Data Center to the Cloud"
+    ],
+    "labs": []
+  },
+  {
+    "id": "systems-operations",
+    "title": "Systems Operations",
+    "topics": [
+      "Systems Operations Overview",
+      "Systems Operations on AWS",
+      "Create a Troubleshooting Knowledge Base",
+      "AWS Identity and Access Management (IAM) Review",
+      "AWS Command Line Interface",
+      "Introduction and Install and Practice Using the AWS CLI"
+    ],
+    "labs": []
+  },
+  {
+    "id": "tooling-and-automation",
+    "title": "Tooling and Automation",
+    "topics": [
+      "Tooling and Automation Overview",
+      "AWS Systems Manager",
+      "Administration and Development Tools"
+    ],
+    "labs": [
+      "Lab 169: Using AWS Systems Manager"
+    ]
+  },
+  {
+    "id": "servers",
+    "title": "Servers",
+    "topics": [
+      "Servers Overview",
+      "Hosting a Static Website on Amazon S3",
+      "Creating a Website on Amazon S3",
+      "Computing on AWS",
+      "Managing AWS Instances",
+      "AWS Elastic Beanstalk",
+      "Troubleshooting the Creation of an EC2 Instance"
+    ],
+    "labs": [
+      "Lab 171: Creating Amazon EC2 Instances",
+      "Lab 172: [Challenge] EC2 Instance Exercise"
+    ]
+  },
+  {
+    "id": "scaling-and-name-resolution",
+    "title": "Scaling and Name Resolution",
+    "topics": [
+      "Scaling and Name Resolution Overview",
+      "Elastic Load Balancing",
+      "ELB Load Balancers and Listeners",
+      "Amazon EC2 Auto Scaling",
+      "Auto Scaling Prediction Challenge",
+      "Amazon Route 53",
+      "Amazon CloudFront",
+      "Route 53 Failover Routing"
+    ],
+    "labs": [
+      "Lab 174: Scale and Load Balance your Architecture",
+      "Lab 175: Using Auto Scaling in AWS (Linux)"
+    ]
+  },
+  {
+    "id": "serverless-and-containers",
+    "title": "Serverless and Containers",
+    "topics": [
+      "Serverless and Containers Overview",
+      "AWS Lambda",
+      "Working with AWS Lambda",
+      "APIs and REST",
+      "Amazon API Gateway",
+      "AWS Step Functions",
+      "Containers on AWS"
+    ],
+    "labs": [
+      "Lab 177: [Challenge] AWS Lambda Exercise"
+    ]
+  },
+  {
+    "id": "aws-database-services",
+    "title": "AWS Database Services",
+    "topics": [
+      "AWS Database Services Overview",
+      "Introduction to Databases on AWS",
+      "Amazon Redshift",
+      "Amazon Aurora",
+      "AWS Database Migration Service (AWS DMS)",
+      "Migrating to Amazon RDS"
+    ],
+    "labs": []
+  },
+  {
+    "id": "aws-networking-services",
+    "title": "AWS Networking Services",
+    "topics": [
+      "AWS Networking Services Overview",
+      "Amazon VPC",
+      "Virtual Private Cloud (VPC) Connectivity Options",
+      "Securing and Troubleshooting Your Network",
+      "Troubleshooting a VPC"
+    ],
+    "labs": [
+      "Lab 180: Configuring an Amazon VPC ✔ submitted"
+    ]
+  },
+  {
+    "id": "storage-and-archiving",
+    "title": "Storage and Archiving",
+    "topics": [
+      "Storage and Archiving Overview",
+      "Cloud Storage Overview",
+      "Amazon EBS",
+      "Instance Store",
+      "Amazon EFS",
+      "Storage with Amazon S3",
+      "Amazon S3 Glacier",
+      "AWS Storage Gateway",
+      "Working with Amazon S3",
+      "AWS Transfer Family and Other Migration Services"
+    ],
+    "labs": [
+      "Lab 182: Working with Amazon EBS",
+      "Lab 183: Managing Storage",
+      "Lab 184: [Challenge] S3 Exercise"
+    ]
+  },
+  {
+    "id": "monitoring-and-security",
+    "title": "Monitoring and Security",
+    "topics": [
+      "Monitoring and Security Overview",
+      "Amazon CloudWatch",
+      "Deep Dive: Amazon CloudWatch",
+      "Lab Overview: Monitoring Your Applications and Infrastructure",
+      "AWS CloudTrail",
+      "AWS Service Integration with Athena"
+    ],
+    "labs": [
+      "Lab 186: Monitoring Infrastructure"
+    ]
+  },
+  {
+    "id": "managing-resource-consumption",
+    "title": "Managing Resource Consumption",
+    "topics": [
+      "Manage Resource Consumption Overview",
+      "AWS Organizations",
+      "Tagging",
+      "AWS Billing Dashboard Demonstration",
+      "AWS Cost Management and Best Practices",
+      "AWS Support Services",
+      "Cafe Activity Introduction: Optimizing AWS Resource Utilization"
+    ],
+    "labs": [
+      "Lab 188: Managing Resources with Tagging"
+    ]
+  },
+  {
+    "id": "automated-and-repeatable-deployments",
+    "title": "Automated and Repeatable Deployments",
+    "topics": [
+      "Automated and Repeatable Deployments Overview",
+      "Automated and Repeatable Deployments",
+      "AMI Building Strategy",
+      "Amazon EC2 Launch Templates",
+      "Amazon EC2 Launch Templates Demonstration",
+      "Infrastructure as Code",
+      "Introduction to JSON and YAML",
+      "AWS CloudFormation",
+      "Troubleshooting AWS CloudFormation Deployments",
+      "Challenge"
+    ],
+    "labs": [
+      "Lab 190: Automating Deployments with AWS CloudFormation",
+      "Lab 192: [Challenge] CloudFormation"
+    ]
+  },
+  {
+    "id": "aws-machine-learning-and-generative-ai",
+    "title": "AWS Machine Learning and Generative AI",
+    "topics": [
+      "Fundamentals of Machine Learning and Artificial Intelligence",
+      "Exploring Artificial Intelligence Use Cases and Applications",
+      "Developing Generative Artificial Intelligence Solutions",
+      "AWS SimuLearn/Lab: Get Started with Generative AI",
+      "Introduction to Generative AI: Art of the Possible",
+      "Amazon Bedrock Getting Started",
+      "Essentials of Prompt Engineering",
+      "AWS SimuLearn/Lab: Explore the Amazon Bedrock Playgrounds",
+      "AWS SimuLearn/Lab: Create an AI Smart Assistant",
+      "Responsible Artificial Intelligence Practices",
+      "Security, Compliance, and Governance for AI Solutions",
+      "AWS SimuLearn/Lab: Secure Conversational AI with Guardrails",
+      "No-code Machine Learning and Generative AI on AWS, Module 1: Introduction to Machine Learning",
+      "Planning a Generative AI Project",
+      "AWS SimuLearn/Lab: Create an Enterprise Knowledge Assistant",
+      "AWS SimuLearn/Lab: Use AI Services with Amazon SageMaker",
+      "AWS SimuLearn/Lab: Build and Understand Code with Amazon Q",
+      "Kiro Getting Started",
+      "AWS SimuLearn/Lab: AI-Assisted Development with Kiro",
+      "Amazon Bedrock AgentCore Getting Started",
+      "Introduction to Amazon Quick",
+      "AWS SimuLearn/Lab: AI-Powered Chat and Insights with Amazon Quick",
+      "AWS SimuLearn/Lab: Generate Code for a Webpage"
+    ],
+    "labs": [
+      "AWS SimuLearn/Lab: Get Started with Generative AI",
+      "AWS SimuLearn/Lab: Explore the Amazon Bedrock Playgrounds",
+      "AWS SimuLearn/Lab: Create an AI Smart Assistant",
+      "AWS SimuLearn/Lab: Secure Conversational AI with Guardrails",
+      "AWS SimuLearn/Lab: Create an Enterprise Knowledge Assistant",
+      "AWS SimuLearn/Lab: Use AI Services with Amazon SageMaker",
+      "AWS SimuLearn/Lab: Build and Understand Code with Amazon Q",
+      "AWS SimuLearn/Lab: AI-Assisted Development with Kiro",
+      "AWS SimuLearn/Lab: AI-Powered Chat and Insights with Amazon Quick",
+      "AWS SimuLearn/Lab: Generate Code for a Webpage",
+      "Lab 316: [AI] Amazon SageMaker: Training a Machine-Learning Model"
+    ]
+  },
+  {
+    "id": "exam-prep",
+    "title": "Exam Prep",
+    "topics": [
+      "Post Graduate Resources",
+      "AWS Certified Cloud Practitioner Exam Preparation",
+      "Domain 1 Review: Cloud Concepts (CLF-C02)",
+      "Domain 2 Review: Security and Compliance (CLF-C02)",
+      "Domain 3 Review: Cloud Technology and Services (CLF-C02)",
+      "Domain 4 Review: Billing, Pricing, and Support (CLF-C02)",
+      "Official Practice Question Set: AWS Certified Cloud Practitioner (CLF-C02)"
+    ],
+    "labs": []
+  },
+  {
+    "id": "professional-skills",
+    "title": "Professional Skills",
+    "topics": [
+      "Self-Assessment: Who Am I? (and Questionnaire)",
+      "Introduction to the Amazon Leadership Principles",
+      "Amazon Leadership Principles: Think Big",
+      "Communication: Setting Goals",
+      "Cloud Roles",
+      "Career Goals",
+      "Effective Communication and STAR Method",
+      "Amazon Leadership Principles: Customer Obsession",
+      "Professional Outlook",
+      "Ready to get AWS Certified?",
+      "Emotional Intelligence",
+      "Amazon Leadership Principles: Learn and Be Curious",
+      "Digital Presence",
+      "Digital Presence Resume",
+      "Interview Settings",
+      "Interview Process",
+      "Amazon Leadership Principles: Earn Trust",
+      "The Hiring Process",
+      "Amazon Leadership Principles: Have a Backbone; Disagree and Commit",
+      "Exploring Cloud Job Postings",
+      "What’s next after AWS re/Start?",
+      "Creating Resumes",
+      "Resume Guidance",
+      "Networking Skills",
+      "Technical Thought Process",
+      "Teamwork and Collaboration",
+      "Elevator Pitch",
+      "Post-Graduate Resources",
+      "The Portfolio Project"
+    ],
+    "labs": []
+  }
+]
