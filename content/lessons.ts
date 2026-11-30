@@ -12,7 +12,7 @@ export interface Lesson {
   sections: [heading: string, explanation: string][]
   practice: Question[]
   source?: [label: string, url: string]
-  activity?: 'pricing' | 'responsibility' | 's3' | 'ec2'
+  activity?: 'pricing' | 'responsibility' | 's3' | 'ec2' | 'capacity' | 'availability'
 }
 
 function question(prompt: string, options: string[], correct: number, feedback: string): Question {
@@ -112,6 +112,7 @@ export const foundations: Lesson[] = [
       question('What is an example of elasticity?', ['Buying hardware for the largest conceivable peak', 'Adding capacity during a rush and removing it afterward'], 1, 'Elasticity is the ability to expand and contract capacity as demand changes.'),
       question('Which action helps realize the cost benefit of a short-lived experiment?', ['Delete resources that the experiment no longer needs', 'Leave resources running with a memorable name'], 0, 'Resource cleanup helps stop avoidable usage and storage costs.')
     ],
+    activity: 'capacity',
     source: ['AWS cloud computing benefits', 'https://docs.aws.amazon.com/whitepapers/latest/aws-overview/six-advantages-of-cloud-computing.html']
   },
   {
@@ -155,6 +156,7 @@ export const foundations: Lesson[] = [
       question('Which layout reduces dependency on a single Availability Zone?', ['Two servers in the same AZ', 'A server in each of two AZs'], 1, 'Workloads in separate zones can keep serving if one zone becomes unavailable, assuming traffic and data are configured accordingly.'),
       question('What should you consider when choosing a Region?', ['Latency, residency obligations, and service availability', 'Only the Region name'], 0, 'Regional choice affects how the workload operates and meets its requirements.')
     ],
+    activity: 'availability',
     source: ['AWS global infrastructure', 'https://aws.amazon.com/about-aws/global-infrastructure/']
   },
   {

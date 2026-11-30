@@ -2,6 +2,10 @@ import './styles.css'
 import { modules, lessons } from './course.ts'
 import { icon, type Icon } from './icons.ts'
 import { mountActivity } from './activities.ts'
+import { mountExplorer } from './explorer.ts'
+import { diagrams } from '../content/diagrams.ts'
+import { diagram } from './diagram.ts'
+import { escape } from './escape.ts'
 
 const key = 'cloudfield.progress.v1'
 const root = document.querySelector<HTMLElement>('#app')!
@@ -19,7 +23,6 @@ function save() {
   try { localStorage.setItem(key, JSON.stringify(progress)) } catch { /* Progress remains available for this session. */ }
 }
 
-const escape = (value: string) => value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char] ?? char)
 const moduleHref = (id: string) => `#/module/${id}`
 const lessonHref = (id: string) => `#/lesson/${id}`
 const countComplete = (items: { id: string }[]) => items.filter(item => progress.completed.includes(item.id)).length
@@ -71,20 +74,25 @@ function modulePage(module: typeof modules[number]) {
 
 function lessonPage(lesson: typeof lessons[number]) {
   const complete = progress.completed.includes(lesson.id)
+  const figure = diagrams[lesson.id]
   const next = lessons[lessons.indexOf(lesson) + 1]
   return `<nav class="crumb" aria-label="Breadcrumb"><a href="#/">Course roadmap</a>${icon('chevron', 15)}<a href="${moduleHref(lesson.module.id)}">${escape(lesson.module.title)}</a></nav>
     <div class="lesson-layout"><article>
     <section class="page-intro"><p class="module-number">${escape(lesson.module.title)}</p><h1>${escape(lesson.title)}</h1><p>${escape(lesson.intro)}</p></section>
-    <div class="panel lesson-body">${lesson.sections.map(([title, copy], index) => `<section class="lesson-section" id="section-${index}"><h2>${escape(title)}</h2><p>${escape(copy)}</p></section>`).join('')}
+    <div class="panel lesson-body">${lesson.detail ? `<section class="lesson-objectives"><h2>Learning objectives</h2><ul>${lesson.detail.objectives.map(objective => `<li>${escape(objective)}</li>`).join('')}</ul></section>` : ''}${lesson.sections.map(([title, copy], index) => `<section class="lesson-section" id="section-${index}"><h2>${escape(title)}</h2><p>${escape(copy)}</p></section>`).join('')}
+    ${lesson.id === 'introduction-to-computing' ? '<figure class="technical-figure hardware-illustration"><img src="/illustrations/computer-board.svg" width="720" height="360" loading="lazy" alt="A circuit board with a CPU, two RAM modules, an SSD, and a network interface connected by traces"><figcaption>Conceptual layout of the components that process, hold, and transmit data.</figcaption></figure>' : ''}
+    ${figure ? diagram(figure) : ''}
+    ${lesson.detail ? '<section class="explorer" id="explorer"></section>' : ''}
     ${lesson.activity ? '<section class="activity" id="activity"></section>' : ''}
     <section class="lesson-section" id="knowledge"><h2>Knowledge check</h2><form id="quiz">
     ${lesson.practice.map((item, index) => `<fieldset><legend>${escape(item.prompt)}</legend>
     ${item.options.map((option, value) => `<label class="choice"><input type="radio" name="question-${index}" value="${value}" required> ${escape(option)}</label>`).join('')}<p class="feedback" aria-live="polite"></p></fieldset>`).join('')}
     <div class="actions"><button class="button primary">Check answers</button><button type="reset" class="button">Reset quiz</button></div><p role="status" id="score"></p></form></section>
-    ${lesson.source ? `<p class="reading"><strong>Further reading</strong> <a href="${escape(lesson.source[1])}">${escape(lesson.source[0])}</a></p>` : ''}
+    ${lesson.source || lesson.detail?.references?.length ? `<section class="reading"><h2>Further reading</h2><ul>${[...(lesson.source ? [lesson.source] : []), ...(lesson.detail?.references ?? [])].map(([label, url]) => `<li><a href="${escape(url)}">${escape(label)}</a></li>`).join('')}</ul></section>` : ''}
     <div class="lesson-footer"><button id="complete" aria-pressed="${complete}" class="button primary">${icon('check', 18)} ${complete ? 'Completed' : 'Mark complete'}</button>
     ${next ? `<a class="button" href="${lessonHref(next.id)}">Next lesson</a>` : `<a class="button" href="${moduleHref(lesson.module.id)}">Back to module</a>`}</div></div></article>
     <aside class="panel contents"><h2>On this page</h2>${lesson.sections.map(([title], index) => `<button data-section="section-${index}">${escape(title)}</button>`).join('')}
+    ${lesson.detail ? '<button data-section="explorer">Explore an example</button>' : ''}
     ${lesson.activity ? '<button data-section="activity">Interactive practice</button>' : ''}<button data-section="knowledge">Knowledge check</button></aside></div>`
 }
 
@@ -95,6 +103,7 @@ function progressPage() {
 }
 
 function bindLesson(lesson: typeof lessons[number]) {
+  if (lesson.detail) mountExplorer(document.querySelector('#explorer')!, lesson.id, lesson.detail.explorer)
   if (lesson.activity) mountActivity(document.querySelector('#activity')!, lesson.activity)
   const quiz = document.querySelector<HTMLFormElement>('#quiz')!
   quiz.onsubmit = event => {
@@ -120,7 +129,14 @@ function bindLesson(lesson: typeof lessons[number]) {
     document.querySelector('#sidebar-progress')!.textContent = `${countComplete(lessons)} of ${lessons.length} lessons complete`
   }
   document.querySelectorAll<HTMLButtonElement>('[data-section]').forEach(button => {
-    button.onclick = () => document.getElementById(button.dataset.section!)?.scrollIntoView()
+    button.onclick = () => {
+      const section = document.getElementById(button.dataset.section!)
+      if (section) {
+        section.tabIndex = -1
+        section.focus({ preventScroll: true })
+        section.scrollIntoView()
+      }
+    }
   })
 }
 
@@ -136,7 +152,7 @@ function bindSearch() {
     }
     const matches = [
       ...modules.filter(module => [module.title, ...module.topics].some(topic => topic.toLowerCase().includes(query))).map(module => [module.title, moduleHref(module.id), 'Module']),
-      ...lessons.filter(lesson => lesson.title.toLowerCase().includes(query)).map(lesson => [lesson.title, lessonHref(lesson.id), 'Lesson'])
+      ...lessons.filter(lesson => [lesson.title, ...lesson.sections.map(([title]) => title)].some(title => title.toLowerCase().includes(query))).map(lesson => [lesson.title, lessonHref(lesson.id), 'Lesson'])
     ].slice(0, 10)
     results.innerHTML = matches.length > 0 ? matches.map(([title, url, kind]) => `<a href="${url}">${escape(title)} <small>${kind}</small></a>`).join('') : '<p>No matching modules or lessons.</p>'
   }

@@ -24,3 +24,15 @@ test('published lessons have distinct IDs and valid answer keys', () => {
     }
   }
 })
+
+test('each published lesson has objectives and an original worked example', async () => {
+  const { deepDives } = await import('../content/deep-dives.ts')
+  for (const lesson of [welcome, sandbox, ...foundations, recap]) {
+    const detail = deepDives[lesson.id]
+    assert.ok(detail, lesson.id)
+    assert.ok(detail.objectives.length && detail.sections.length)
+    assert.ok(detail.explorer.choices.length >= 2)
+    assert.equal(new Set(detail.explorer.choices.map(([label]) => label)).size, detail.explorer.choices.length)
+    for (const [, url] of detail.references ?? []) assert.equal(new URL(url).protocol, 'https:')
+  }
+})

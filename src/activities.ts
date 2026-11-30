@@ -1,4 +1,5 @@
 import type { Lesson } from '../content/lessons.ts'
+import { act, availableActions, newLab, type LabAction } from './ec2-lab.ts'
 
 function bindPricing(root: HTMLElement) {
   root.innerHTML = `<h3>Estimate a monthly workload</h3><p>Adjust usage with example rates of $0.04/hour and $0.10/GB-month.</p>
@@ -65,44 +66,83 @@ function bindStorage(root: HTMLElement) {
 }
 
 function bindCompute(root: HTMLElement) {
-  let state = 'Ready'
-  let resized = false
-  let startedAfterResize = false
-  root.innerHTML = `<h3>Practice the EC2 lifecycle</h3><p>Launch an instance, stop it, change its size, start it again, and terminate it.</p>
-    <div class="actions">${['Launch', 'Stop', 'Resize', 'Start', 'Terminate', 'Reset'].map(action => `<button class="button" data-action="${action}">${action}</button>`).join('')}</div>
-    <div class="activity-feedback" aria-live="polite"></div>`
-  const actions: Record<string, () => void> = {
-    Launch: () => { state = 'Running' },
-    Stop: () => { state = 'Stopped' },
-    Resize: () => { resized = true },
-    Start: () => { state = 'Running'; startedAfterResize = resized },
-    Terminate: () => { state = 'Terminated' },
-    Reset: () => { state = 'Ready'; resized = false; startedAfterResize = false }
+  let lab = newLab()
+  const labels: Record<LabAction, string> = {
+    launch: 'Launch', monitor: 'Inspect monitoring', test: 'Test HTTP', allow: 'Allow training client',
+    stop: 'Stop', resize: 'Change instance type', grow: 'Grow volume', start: 'Start',
+    terminate: 'Terminate', 'disable-protection': 'Disable protection', reset: 'Reset lab'
   }
+  root.innerHTML = `<h3>EC2 lab · Manage a web server</h3>
+    <p>Launch and monitor a virtual server, test a network rule, resize compute and storage, and verify cleanup.</p>
+    <dl class="lab-state"></dl><p class="activity-feedback" role="status"></p>
+    <div class="actions">${Object.entries(labels).map(([action, label]) => `<button type="button" class="button" data-action="${action}">${label}</button>`).join('')}</div>`
+  const statePanel = root.querySelector('.lab-state')!
+  const buttons = root.querySelectorAll<HTMLButtonElement>('[data-action]')
+
   function report() {
-    const enabled = {
-      Ready: ['Launch'],
-      Running: startedAfterResize ? ['Terminate', 'Stop'] : ['Stop'],
-      Stopped: resized ? ['Start'] : ['Resize'],
-      Terminated: []
-    }[state] ?? []
-    root.querySelectorAll<HTMLButtonElement>('button').forEach(button => {
-      button.disabled = button.dataset.action !== 'Reset' && !enabled.includes(button.dataset.action ?? '')
-    })
-    root.querySelector('.activity-feedback')!.innerHTML = `<p><strong>${state}</strong> · ${resized ? 't3.small' : 't3.micro'}</p><p>${state === 'Terminated' ? 'Lab complete. The model removed the root volume on termination.' : state === 'Stopped' ? 'Compute stopped. The root volume is retained.' : 'Simulated Amazon Linux instance with EBS storage.'}</p>`
+    const details = [
+      ['Instance state', lab.state], ['Instance type', lab.type],
+      ['EBS root volume', lab.state === 'Ready' ? 'Not allocated' : lab.volume ? `${lab.volume} GiB` : 'Deleted'],
+      ['Inbound HTTP', lab.open ? 'Training client only' : 'Blocked'],
+      ['Termination protection', lab.protection ? 'Enabled' : 'Disabled']
+    ]
+    statePanel.innerHTML = details.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')
+    root.querySelector('.activity-feedback')!.textContent = lab.message
+    const enabled = availableActions(lab)
+    buttons.forEach(button => { button.disabled = !enabled.includes(button.dataset.action as LabAction) })
   }
-  root.onclick = event => {
-    const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-action]')
-    if (button && !button.disabled) {
-      actions[button.dataset.action ?? '']?.()
-      report()
-      if (button.disabled) root.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus()
-    }
+
+  buttons.forEach(button => button.addEventListener('click', () => {
+    lab = act(lab, button.dataset.action as LabAction)
+    report()
+    if (button.disabled) root.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus()
+  }))
+  report()
+}
+
+function bindCapacity(root: HTMLElement) {
+  root.innerHTML = `<h3>Compare fixed and elastic capacity</h3>
+    <p>Move demand above and below the fixed pool. This model assumes capacity adjusts immediately and each server handles 10 requests per second.</p>
+    <label>Requests per second <input type="range" min="0" max="120" value="60"></label>
+    <p class="activity-feedback" role="status"></p>
+    <div class="capacity-bars"><label>Fixed pool <meter min="0" max="120" value="60"></meter></label>
+    <label>Elastic pool <meter min="0" max="120" value="60"></meter></label></div>`
+  const input = root.querySelector('input')!
+  const [fixed, elastic] = root.querySelectorAll('meter')
+  function report() {
+    const demand = input.valueAsNumber
+    const elasticServers = Math.ceil(demand / 10)
+    fixed.value = Math.min(demand, 60)
+    elastic.value = demand
+    root.querySelector('.activity-feedback')!.textContent =
+      `${demand} requests per second. Fixed pool: 6 servers, ${Math.max(0, 60 - demand)} spare capacity, ${Math.max(0, demand - 60)} unserved. Elastic pool: ${elasticServers} servers, ${elasticServers * 10 - demand} spare capacity.`
   }
+  input.addEventListener('input', report)
+  report()
+}
+
+function bindAvailability(root: HTMLElement) {
+  root.innerHTML = `<h3>Test a zone outage</h3>
+    <p>Compare a single-zone origin with a two-zone deployment. The model assumes healthy routing and replicated data in the two-zone setup.</p>
+    <label>Deployment <select><option value="one">Zone A only</option><option value="two">Zones A and B</option></select></label>
+    <label class="choice"><input type="checkbox"> Simulate Zone A outage</label>
+    <div class="lab-state"></div><p class="activity-feedback" role="status"></p>`
+  const select = root.querySelector('select')!
+  const outage = root.querySelector('input')!
+  function report() {
+    const twoZones = select.value === 'two'
+    const zoneA = outage.checked ? 'Unavailable' : 'Healthy'
+    const zoneB = twoZones ? 'Healthy' : 'No origin'
+    root.querySelector('.lab-state')!.innerHTML = `<div>Zone A <strong>${zoneA}</strong></div><div>Zone B <strong>${zoneB}</strong></div>`
+    root.querySelector('.activity-feedback')!.textContent = outage.checked
+      ? twoZones ? 'Zone B can continue serving requests.' : 'The only origin is unavailable.'
+      : 'The origin can serve requests.'
+  }
+  root.addEventListener('change', report)
   report()
 }
 
 export function mountActivity(root: HTMLElement, activity: NonNullable<Lesson['activity']>) {
-  const bindings = { pricing: bindPricing, responsibility: bindResponsibility, s3: bindStorage, ec2: bindCompute }
+  const bindings = { pricing: bindPricing, responsibility: bindResponsibility, s3: bindStorage, ec2: bindCompute, capacity: bindCapacity, availability: bindAvailability }
   bindings[activity](root)
 }
